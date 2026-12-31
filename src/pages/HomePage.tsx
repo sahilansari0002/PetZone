@@ -62,7 +62,7 @@ const HomePage = () => {
           <img
             fetchPriority="high"
             alt="A brown dog looking up on a forest trail"
-            src="https://images.pexels.com/photos/1254140/pexels-photo-1254140.jpeg?auto=compress&cs=tinysrgb&w=900"
+            src="/photos/trail.jpg"
           />
           <PawPrint aria-hidden="true" />
         </figure>

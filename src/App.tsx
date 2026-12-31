@@ -42,7 +42,7 @@ function App() {
           <Route path="favorites" element={<FavoritesPage />} />
           <Route path="donate" element={<DonationPage />} />
           <Route path="shelters" element={<SheltersPage />} />
-          <Route path="blog" element={<BlogPage />} />
+          <Route path="blog/:slug?" element={<BlogPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="auth" element={<AuthPage />} />
           <Route path="applications/:id" element={<ApplicationDetails />} />

@@ -165,7 +165,7 @@ const ProductsPage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
             >
-              <div className="relative h-56 overflow-hidden">
+              <div className="relative aspect-square overflow-hidden">
                 <img
                   src={product.imageUrl}
                   alt={product.name}

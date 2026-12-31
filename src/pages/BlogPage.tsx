@@ -3,26 +3,16 @@ import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { Calendar, User, Search, ArrowRight, ArrowLeft } from 'lucide-react';
 
-// Import mock blog data
-const blogData = [
+import {useNavigate,useParams} from 'react-router-dom'
+import {blogData as articles} from '../data/blogData'
+const blogData=[...articles,
   {
-    id: 1,
-    title: "Essential Tips for New Pet Owners",
-    slug: "essential-tips-new-pet-owners",
-    author: { name: "Dr. Sarah Johnson" },
-    publishDate: "2023-05-15",
-    imageUrl: "https://media-hosting.imagekit.io/a6e578e7ba8c4725/Screenshot%202025-04-21%20175723.png?Expires=1839846452&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=WiebVne3JV3cLDh6OKjv7PLyAAsVpdbYBTFTRNzd28-Xl5TBcRXJWjJ6wHuquPhL5OmlhWj17IssKTo7WucZVz9gt55jl5exXOMRUcLh-hp4lKalj4lt4ePCCCwIl0b6Aihok1ZSDjjid60X0JXsbTq5yK4WNKwPyjXWjRUdQbaeE3kzo6H7IX5mmDkhCGg2NCg-xCFOSNVrQdqTBJG1~mgNEjQU0ljM0phDz2iiKbGfWoonzmWuxuibquYT3F8-zResILEspH13EOf7tm18UdFkS1FWSSQo3TT8u0wBPuzsDgLhVQXd9RqhFAg~hYXmt~MUhA39WjhkkrZbqbm-Vw__",
-    categories: ["Pet Care", "New Pets"],
-    excerpt: "Bringing home a new pet is exciting, but it also comes with responsibilities. Learn the essential tips to ensure a smooth transition for both you and your new furry family member.",
-    content: "Bringing home a new pet is exciting, but it also comes with responsibilities. Learn the essential tips to ensure a smooth transition for both you and your new furry family member.\n\nThe first few days with your new pet are crucial for building trust and establishing routines. Make sure to prepare your home beforehand by removing hazards and setting up a comfortable space for your pet to retreat to when they need some quiet time. Consistency is key when it comes to feeding schedules, bathroom breaks, and house rules.\n\nHealthcare is another important aspect of pet ownership. Schedule a vet appointment within the first week to ensure your new companion is healthy and to discuss vaccination schedules, parasite prevention, and nutrition. Many new pet owners underestimate the importance of proper nutrition, but it plays a vital role in your pet's overall health and longevity.\n\nTraining should begin immediately, using positive reinforcement techniques. Even if you've adopted an older pet, consistent training helps establish boundaries and strengthens your bond. Remember that patience is essential – your pet is adjusting to a completely new environment and routine.\n\nLastly, don't forget about socialization, especially for young pets. Controlled exposure to different people, animals, and environments helps prevent behavioral issues as your pet grows. However, always monitor these interactions closely and make sure they remain positive experiences.\n\nBy following these guidelines, you'll be setting a solid foundation for a happy, healthy relationship with your new pet that will last for years to come."
-  },
-  {
-    id: 2,
+    id: '4',
     title: "Understanding Your Dog's Body Language",
     slug: "understanding-dog-body-language",
     author: { name: "Mark Wilson" },
     publishDate: "2023-06-22",
-    imageUrl: "https://media-hosting.imagekit.io/0399191200fc4988/Screenshot%202025-04-21%20175532.png?Expires=1839846365&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=rRQQIqsXaG6hPePGqHuIT0RyIMF4IzJLbaPkyAvzNYDNo96yCYoo-1ZJRCDobC~7mva7Gkw98wrV6YD42vq77FZgRPylx-qpwERhs3XFi7H0p2Uzx-8sGOYZHiUCwOPK3UV8sh6TIgM0PZfGKpgaoIX1DlAbmyrvwZlhR8sZmJ-D4j6n2XYTy6KrOxpuf4x9YZeKa6q7olC5~f6FJN8S7GkpN8tTb4pelehQfQSw37eeRBxbJIDZM8XaFpKp9-zr17Rad7UZJKZ2~8-1ZfaMeBBvFF2ZAY1oihfzAzk0z2sJvJQNFHxH209XpGHpVNPs2kwe660di5wQfs6NWLnTfA__",
+    imageUrl: "/photos/card-11.webp",
     categories: ["Dogs", "Behavior"],
     excerpt: "Dogs communicate primarily through body language. Learning to read these subtle cues can help strengthen your bond and prevent potential problems.",
     content: "Dogs communicate primarily through body language. Learning to read these subtle cues can help strengthen your bond and prevent potential problems.\n\nA wagging tail doesn't always mean a happy dog – the position and speed of the wag can indicate different emotions. A high, stiff wag might signal alertness or even aggression, while a low, relaxed wag typically indicates a calm, friendly state. Understanding these nuances can help you respond appropriately to your dog's needs.\n\nFacial expressions are equally important. Relaxed eyes, ears, and mouth generally indicate a content dog, while whale eye (showing the whites of the eyes) often signals anxiety or discomfort. Yawning or lip-licking outside of meal times or bedtime can be signs of stress that shouldn't be ignored.\n\nBody posture tells you a lot about how your dog is feeling. A play bow – front end down, rear end up – is an invitation to play, while a lowered body with the tail tucked between the legs indicates fear or submission. A stiff, tall stance with the weight shifted forward might signal confidence or potential aggression.\n\nVocalizations add another layer to your dog's communication. Different barks can mean different things – short, high-pitched barks often indicate excitement, while deep, prolonged barking might signal a perceived threat. Growling isn't always aggressive; some dogs growl during play, but it's important to understand the context and accompanying body language.\n\nBy paying close attention to these signals, you'll develop a deeper understanding of your dog's emotional state and needs, leading to a stronger, more trusting relationship."
@@ -32,7 +22,9 @@ const blogData = [
 function App() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
-  const [selectedPost, setSelectedPost] = useState(null);
+  const {slug}=useParams()
+ const navigate=useNavigate()
+ const selectedPost=blogData.find(post=>post.slug===slug)
   
   // Extract unique categories
   const categories = Array.from(
@@ -54,14 +46,14 @@ function App() {
   });
 
   // Handle read more button click
-  const handleReadMore = (post) => {
-    setSelectedPost(post);
+  const handleReadMore = (post:{slug:string}) => {
+    navigate('/blog/'+post.slug);
     window.scrollTo(0, 0);
   };
 
   // Back to blog list
   const handleBackToBlog = () => {
-    setSelectedPost(null);
+    navigate('/blog');
   };
 
   return (
@@ -135,7 +127,7 @@ function App() {
               <div className="p-8">
                 <div className="prose prose-lg max-w-none">
                   {selectedPost.content.split('\n\n').map((paragraph, index) => (
-                    <p key={index} className="text-gray-700 leading-relaxed mb-4">{paragraph}</p>
+                    <p key={index} className="text-gray-700 leading-relaxed mb-4">{paragraph.trim().replace(/^#+ +/,'')}</p>
                   ))}
                 </div>
               </div>

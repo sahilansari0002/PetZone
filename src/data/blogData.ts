@@ -84,10 +84,10 @@ export const blogData: BlogPost[] = [
 
       Remember, pet ownership is a long-term commitment that can bring years of joy and companionship. With proper care and attention, you'll build a strong relationship that enriches both your lives.
     `,
-    imageUrl: 'https://media-hosting.imagekit.io/68c7112978644d91/Screenshot%202025-04-21%20175550.png?Expires=1839846365&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=eP1S8wOtslBHfFZLNGdyFJzOVMInz9XTIGYYPgxkge1LkIKEbqid5qyYO8Ayk5GswGhXdop73YLvICXXHxA52vqJ2ZqWRDgD4VcXUMm02BvRaL0dEx0JKN1Tk0A5AhzQf7BjeKo51QaxQtxlRsOiRTCdVE5OLHCq0AUEqjI9ET3p0pm8TJMcuF2kE~~v1fws-zaDUZluoZ9u3QWkY4pP2HSCOinw~u1sSlreKP7OL~oT~VP5Sib8Ri~ut3vbTQuWe-XOVXG9N8Q32nws7zEfLD4czp0wYD6m~YKb3i1XwCyzdMpC3FDqoOguajNAaX5sMEb4ChiWh5eu9v9f4zTtkA__',
+    imageUrl: '/photos/card-8.webp',
     author: {
       name: 'Dr. Sarah Thompson',
-      avatar: 'https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg',
+      avatar: '/photos/card-8.webp',
     },
     publishDate: '2023-05-12',
     categories: ['Pet Care', 'New Pets'],
@@ -165,10 +165,10 @@ export const blogData: BlogPost[] = [
 
       By learning your cat's communication style, you can respond appropriately to their needs, avoid negative interactions, and build a stronger relationship based on mutual understanding.
     `,
-    imageUrl: 'https://media-hosting.imagekit.io/0399191200fc4988/Screenshot%202025-04-21%20175532.png?Expires=1839846365&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=rRQQIqsXaG6hPePGqHuIT0RyIMF4IzJLbaPkyAvzNYDNo96yCYoo-1ZJRCDobC~7mva7Gkw98wrV6YD42vq77FZgRPylx-qpwERhs3XFi7H0p2Uzx-8sGOYZHiUCwOPK3UV8sh6TIgM0PZfGKpgaoIX1DlAbmyrvwZlhR8sZmJ-D4j6n2XYTy6KrOxpuf4x9YZeKa6q7olC5~f6FJN8S7GkpN8tTb4pelehQfQSw37eeRBxbJIDZM8XaFpKp9-zr17Rad7UZJKZ2~8-1ZfaMeBBvFF2ZAY1oihfzAzk0z2sJvJQNFHxH209XpGHpVNPs2kwe660di5wQfs6NWLnTfA__',
+    imageUrl: '/photos/card-9.webp',
     author: {
       name: 'Feline Behavior Specialist',
-      avatar: 'https://media-hosting.imagekit.io/a6e578e7ba8c4725/Screenshot%202025-04-21%20175723.png?Expires=1839846452&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=WiebVne3JV3cLDh6OKjv7PLyAAsVpdbYBTFTRNzd28-Xl5TBcRXJWjJ6wHuquPhL5OmlhWj17IssKTo7WucZVz9gt55jl5exXOMRUcLh-hp4lKalj4lt4ePCCCwIl0b6Aihok1ZSDjjid60X0JXsbTq5yK4WNKwPyjXWjRUdQbaeE3kzo6H7IX5mmDkhCGg2NCg-xCFOSNVrQdqTBJG1~mgNEjQU0ljM0phDz2iiKbGfWoonzmWuxuibquYT3F8-zResILEspH13EOf7tm18UdFkS1FWSSQo3TT8u0wBPuzsDgLhVQXd9RqhFAg~hYXmt~MUhA39WjhkkrZbqbm-Vw__',
+      avatar: '/photos/card-9.webp',
     },
     publishDate: '2023-06-23',
     categories: ['Pet Behavior', 'Cats'],
@@ -236,10 +236,10 @@ export const blogData: BlogPost[] = [
 
       If you're considering adding a pet to your family, don't overlook the quiet wisdom, gentle hearts, and loving companionship that senior pets offer. The gratitude in their eyes when they finally find their forever home is a gift beyond measure.
     `,
-    imageUrl: 'https://media-hosting.imagekit.io/a6e578e7ba8c4725/Screenshot%202025-04-21%20175723.png?Expires=1839846452&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=WiebVne3JV3cLDh6OKjv7PLyAAsVpdbYBTFTRNzd28-Xl5TBcRXJWjJ6wHuquPhL5OmlhWj17IssKTo7WucZVz9gt55jl5exXOMRUcLh-hp4lKalj4lt4ePCCCwIl0b6Aihok1ZSDjjid60X0JXsbTq5yK4WNKwPyjXWjRUdQbaeE3kzo6H7IX5mmDkhCGg2NCg-xCFOSNVrQdqTBJG1~mgNEjQU0ljM0phDz2iiKbGfWoonzmWuxuibquYT3F8-zResILEspH13EOf7tm18UdFkS1FWSSQo3TT8u0wBPuzsDgLhVQXd9RqhFAg~hYXmt~MUhA39WjhkkrZbqbm-Vw__',
+    imageUrl: '/photos/card-10.webp',
     author: {
       name: 'Emma Rodriguez',
-      avatar: 'https://media-hosting.imagekit.io/a6e578e7ba8c4725/Screenshot%202025-04-21%20175723.png?Expires=1839846452&Key-Pair-Id=K2ZIVPTIP2VGHC&Signature=WiebVne3JV3cLDh6OKjv7PLyAAsVpdbYBTFTRNzd28-Xl5TBcRXJWjJ6wHuquPhL5OmlhWj17IssKTo7WucZVz9gt55jl5exXOMRUcLh-hp4lKalj4lt4ePCCCwIl0b6Aihok1ZSDjjid60X0JXsbTq5yK4WNKwPyjXWjRUdQbaeE3kzo6H7IX5mmDkhCGg2NCg-xCFOSNVrQdqTBJG1~mgNEjQU0ljM0phDz2iiKbGfWoonzmWuxuibquYT3F8-zResILEspH13EOf7tm18UdFkS1FWSSQo3TT8u0wBPuzsDgLhVQXd9RqhFAg~hYXmt~MUhA39WjhkkrZbqbm-Vw__',
+      avatar: '/photos/card-10.webp',
     },
     publishDate: '2023-07-14',
     categories: ['Adoption', 'Senior Pets'],

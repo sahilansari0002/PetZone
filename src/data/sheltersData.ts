@@ -12,7 +12,7 @@ export const sheltersData: Shelter[] = [
     email: 'info@happypawsrescue.org',
     websiteUrl: 'https://www.happypawsrescue.org',
     description: 'Happy Paws Rescue is a no-kill shelter dedicated to finding loving homes for dogs and cats. We offer adoption services, pet care education, and community outreach programs.',
-    imageUrl: 'https://images.pexels.com/photos/1633522/pexels-photo-1633522.jpeg',
+    imageUrl: '/photos/pet-9.webp',
     location: {
       lat: 34.0522,
       lng: -118.2437,
@@ -38,7 +38,7 @@ export const sheltersData: Shelter[] = [
     email: 'contact@furryfriendshelter.org',
     websiteUrl: 'https://www.furryfriendshelter.org',
     description: 'Furry Friends Shelter is committed to rescuing abandoned and homeless animals. We provide medical care, rehabilitation, and adoption services to help animals find their forever homes.',
-    imageUrl: 'https://images.pexels.com/photos/6131863/pexels-photo-6131863.jpeg',
+    imageUrl: '/photos/pet-10.webp',
     location: {
       lat: 40.7128,
       lng: -74.0060,
@@ -64,7 +64,7 @@ export const sheltersData: Shelter[] = [
     email: 'help@pawsandclaws.org',
     websiteUrl: 'https://www.pawsandclaws.org',
     description: 'Paws & Claws Sanctuary specializes in rescuing animals from high-kill shelters and providing them with the care they need until they find their forever families. We focus on rehabilitation for animals with behavioral or medical issues.',
-    imageUrl: 'https://images.pexels.com/photos/6131886/pexels-photo-6131886.jpeg',
+    imageUrl: '/photos/pet-11.webp',
     location: {
       lat: 30.2672,
       lng: -97.7431,

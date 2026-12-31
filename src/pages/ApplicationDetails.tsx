@@ -139,7 +139,7 @@ const ApplicationDetails = () => {
                   <div className="bg-gray-50 rounded-lg p-4">
                     <div className="flex items-center">
                       <img
-                        src={application.pets.image_url}
+                        src={application.pets.image_url||"/photos/unavailable"} data-species={application.pets.species} data-breed={application.pets.breed}
                         alt={application.pets.name}
                         className="w-20 h-20 rounded-lg object-cover mr-4"
                       />

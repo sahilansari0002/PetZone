@@ -134,7 +134,7 @@ const FavoritesPage = () => {
               >
                 <div className="relative h-48">
                   <img
-                    src={favorite.pets.image_url}
+                    src={favorite.pets.image_url||"/photos/unavailable"} data-species={favorite.pets.species} data-breed={favorite.pets.breed}
                     alt={favorite.pets.name}
                     className="w-full h-full object-cover"
                   />

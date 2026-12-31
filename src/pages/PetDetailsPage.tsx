@@ -140,7 +140,7 @@ const PetDetailsPage = () => {
             <div className="bg-white rounded-xl overflow-hidden shadow-card">
               <div className="relative h-80 md:h-96">
                 <img
-                  src={pet.image_url}
+                  src={pet.image_url||"/photos/unavailable"} data-species={pet.species} data-breed={pet.breed}
                   alt={pet.name}
                   className="w-full h-full object-cover"
                 />
@@ -271,7 +271,7 @@ const PetDetailsPage = () => {
                 <h2 className="text-xl font-semibold mb-4">Where to find {pet.name}</h2>
                 <div className="flex items-start mb-4">
                   <img
-                    src={shelter.image_url}
+                    src={shelter.image_url||"/photos/unavailable"} data-species="shelter"
                     alt={shelter.name}
                     className="w-16 h-16 rounded-lg object-cover mr-4"
                   />

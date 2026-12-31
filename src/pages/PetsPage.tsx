@@ -1,3 +1,4 @@
+import { BreedGallery } from '../components/BreedGallery'
 import { motion } from 'framer-motion';
 import { Filter, Search } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -113,11 +114,11 @@ const PetsPage = () => {
     );
   if (failed)
     return (
-      <div className="pt-32 text-center" role="alert">
+      <div className="pt-32 text-center"><p role="alert">
         We couldn’t load the pets.{' '}
         <button className="underline" onClick={fetchPets}>
           Try again
-        </button>
+        </button></p><BreedGallery/>
       </div>
     );
   if (loading) {
@@ -328,7 +329,7 @@ const PetsPage = () => {
             >
               <div className="relative h-56 overflow-hidden">
                 <img
-                  src={pet.image_url}
+                  src={pet.image_url||"/photos/unavailable"} data-species={pet.species} data-breed={pet.breed}
                   alt={pet.name}
                   className="w-full h-full object-cover transition-transform hover:scale-105 duration-300"
                 />
@@ -398,7 +399,8 @@ const PetsPage = () => {
           ))}
         </div>
 
-        {filteredPets.length === 0 && (
+        {pets.length===0 && <BreedGallery/>}
+        {pets.length>0 && filteredPets.length === 0 && (
           <div className="text-center py-12">
             <h3 className="text-xl font-semibold text-gray-900 mb-2">
               No pets found

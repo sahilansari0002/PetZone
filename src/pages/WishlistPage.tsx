@@ -128,7 +128,7 @@ const WishlistPage = () => {
               >
                 <div className="relative h-48">
                   <img
-                    src={item.pets.image_url}
+                    src={item.pets.image_url||"/photos/unavailable"} data-species={item.pets.species} data-breed={item.pets.breed}
                     alt={item.pets.name}
                     className="w-full h-full object-cover"
                   />

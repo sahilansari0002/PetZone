@@ -1,3 +1,4 @@
+import { BreedGallery } from '../../components/BreedGallery'
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -107,6 +108,7 @@ const FeaturedPets = () => {
     );
   }
 
+  if(!pets.length)return <BreedGallery compact/>
   return (
     <section className="py-16 bg-gray-50">
       <div className="container mx-auto px-4">
@@ -136,7 +138,7 @@ const FeaturedPets = () => {
             >
               <div className="relative h-56 overflow-hidden">
                 <img
-                  src={pet.image_url}
+                  src={pet.image_url||"/photos/unavailable"} data-species={pet.species} data-breed={pet.breed}
                   alt={pet.name}
                   className="w-full h-full object-cover transition-transform hover:scale-105 duration-300"
                 />

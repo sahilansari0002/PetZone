@@ -5,21 +5,21 @@ const testimonials = [
     id: 1,
     quote: "Adopting from Pet Zone was the best decision we've ever made. The process was smooth, and our new pup has brought so much joy to our family.",
     author: "Aditi M",
-    image: "https://images.pexels.com/photos/5409509/pexels-photo-5409509.jpeg",
+    image: '/photos/pet-1.webp',
     petName: "Max"
   },
   {
     id: 2,
     quote: "The staff truly cares about matching the right pet with the right family. Our senior cat has been the perfect addition to our quiet home.",
     author: "SANDEEP",
-    image: "https://images.pexels.com/photos/8108098/pexels-photo-8108098.jpeg",
+    image: '/photos/pet-2.webp',
     petName: "Luna"
   },
   {
     id: 3,
     quote: "From the first visit to the post-adoption follow-ups, Pet Zone made the experience wonderful. We couldn't be happier with our rescue dog.",
     author: "Harish",
-    image: "https://images.pexels.com/photos/6816854/pexels-photo-6816854.jpeg",
+    image: '/photos/pet-3.webp',
     petName: "Charlie"
   }
 
@@ -67,7 +67,7 @@ const Testimonials = () => {
               <div className="flex items-center">
                 <img 
                   src={testimonial.image} 
-                  alt={testimonial.author} 
+                  alt={testimonial.petName} 
                   className="w-12 h-12 rounded-full object-cover mr-4"
                 />
                 <div>
