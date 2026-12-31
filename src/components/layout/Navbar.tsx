@@ -37,10 +37,10 @@ const Navbar = () => {
   return (
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-white shadow-md py-2' : 'bg-transparent py-4'
+        isScrolled ? 'bg-white shadow-md py-2' : 'bg-white/95 backdrop-blur py-4'
       }`}
     >
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="container mx-auto px-4 lg:px-6">
         <div className="flex items-center justify-between">
           <Link 
             to="/" 
@@ -59,7 +59,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1">
+          <nav className="hidden lg:flex items-center space-x-1">
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
@@ -78,11 +78,11 @@ const Navbar = () => {
           </nav>
 
           {/* Action Buttons */}
-          <div className="hidden md:flex items-center space-x-2">
-            <Link to="/favorites" className="p-2 rounded-full hover:bg-gray-100">
+          <div className="hidden lg:flex items-center space-x-2">
+            <Link aria-label="Favorites" to="/favorites" className="p-2 rounded-full hover:bg-gray-100">
               <Heart className="w-5 h-5 text-gray-700" />
             </Link>
-            <Link to="/cart" className="p-2 rounded-full hover:bg-gray-100">
+            <Link aria-label="Cart" to="/cart" className="p-2 rounded-full hover:bg-gray-100">
               <ShoppingCart className="w-5 h-5 text-gray-700" />
             </Link>
             {user ? (
@@ -114,7 +114,7 @@ const Navbar = () => {
           {/* Mobile menu button */}
           <button
             type="button"
-            className="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-700"
+            className="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-700"
             onClick={toggleMenu}
             aria-expanded={isOpen}
           >
@@ -131,7 +131,7 @@ const Navbar = () => {
       {/* Mobile Navigation */}
       {isOpen && (
         <motion.div 
-          className="md:hidden bg-white"
+          className="lg:hidden bg-white"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}

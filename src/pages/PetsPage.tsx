@@ -5,11 +5,25 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 
 const PetsPage = () => {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setParams] = useSearchParams();
   const [filterOpen, setFilterOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [pets, setPets] = useState([]);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState(
+    searchParams.get('breed')?.replaceAll('-', ' ') || '',
+  );
+  const [trained, setTrained] = useState(false);
+  const [vaccinated, setVaccinated] = useState(false);
+  const [order, setOrder] = useState('latest');
+  const [failed, setFailed] = useState(false);
+  function reset() {
+    setParams({});
+    setSearchTerm('');
+    setTrained(false);
+    setVaccinated(false);
+    setOrder('latest');
+    setActiveFilters({ species: '', age: '', size: '', gender: '' });
+  }
   const [activeFilters, setActiveFilters] = useState({
     species: searchParams.get('petType') || '',
     age: searchParams.get('age') || '',
@@ -23,7 +37,7 @@ const PetsPage = () => {
 
   useEffect(() => {
     // Update filters when URL search params change
-    setActiveFilters(prev => ({
+    setActiveFilters((prev) => ({
       ...prev,
       species: searchParams.get('petType') || prev.species,
       age: searchParams.get('age') || prev.age,
@@ -34,21 +48,24 @@ const PetsPage = () => {
   const fetchPets = async () => {
     try {
       setLoading(true);
+      setFailed(false);
       const { data, error } = await supabase
         .from('pets')
-        .select(`
+        .select(
+          `
           *,
           shelters (
             id,
             name
           )
-        `)
+        `,
+        )
         .order('created_at', { ascending: false });
 
       if (error) throw error;
       setPets(data || []);
     } catch (error) {
-      console.error('Error fetching pets:', error);
+      setFailed(true);
     } finally {
       setLoading(false);
     }
@@ -64,20 +81,45 @@ const PetsPage = () => {
   };
 
   const filteredPets = pets.filter((pet: any) => {
-    const matchesSearch = 
-      searchTerm === '' || 
+    const matchesSearch =
+      searchTerm === '' ||
       pet.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      pet.breed.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      pet.description.toLowerCase().includes(searchTerm.toLowerCase());
-    
-    const matchesSpecies = activeFilters.species === '' || pet.species === activeFilters.species;
-    const matchesAge = activeFilters.age === '' || getAgeCategory(pet.age) === activeFilters.age;
-    const matchesSize = activeFilters.size === '' || pet.size === activeFilters.size;
-    const matchesGender = activeFilters.gender === '' || pet.gender === activeFilters.gender;
-    
-    return matchesSearch && matchesSpecies && matchesAge && matchesSize && matchesGender;
+      (pet.breed || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (pet.description || '').toLowerCase().includes(searchTerm.toLowerCase());
+
+    const matchesSpecies =
+      activeFilters.species === '' || pet.species === activeFilters.species;
+    const matchesAge =
+      activeFilters.age === '' || getAgeCategory(pet.age) === activeFilters.age;
+    const matchesSize =
+      activeFilters.size === '' || pet.size === activeFilters.size;
+    const matchesGender =
+      activeFilters.gender === '' || pet.gender === activeFilters.gender;
+
+    return (
+      (!trained || pet.house_trained) &&
+      (!vaccinated || pet.vaccinated) &&
+      matchesSearch &&
+      matchesSpecies &&
+      matchesAge &&
+      matchesSize &&
+      matchesGender
+    );
   });
 
+  if (order !== 'latest')
+    filteredPets.sort((a: any, b: any) =>
+      order === 'young' ? a.age - b.age : b.age - a.age,
+    );
+  if (failed)
+    return (
+      <div className="pt-32 text-center" role="alert">
+        We couldn’t load the pets.{' '}
+        <button className="underline" onClick={fetchPets}>
+          Try again
+        </button>
+      </div>
+    );
   if (loading) {
     return (
       <div className="min-h-screen pt-24 pb-16 flex items-center justify-center">
@@ -87,26 +129,32 @@ const PetsPage = () => {
   }
 
   return (
-    <div className="min-h-screen pt-24 pb-16">
+    <div className="pet-list min-h-screen pt-24 pb-16">
       <div className="container mx-auto px-4">
         {/* Hero Section */}
-        <motion.div 
+        <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Find Your Perfect Companion</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+            Find Your Perfect Companion
+          </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Browse our available pets and filter by species, age, and size to find the perfect match for your family.
+            Browse our available pets and filter by species, age, and size to
+            find the perfect match for your family.
           </p>
         </motion.div>
 
         {/* Search and Filter Bar */}
         <div className="bg-white rounded-xl shadow-card p-6 mb-8">
           <div className="flex flex-col md:flex-row gap-4 items-end">
-            <div className="flex-1">
-              <label htmlFor="search" className="block text-sm font-medium text-gray-700 mb-1">
+            <div className="flex-1 w-full">
+              <label
+                htmlFor="search"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Search
               </label>
               <div className="relative">
@@ -133,8 +181,40 @@ const PetsPage = () => {
             </button>
           </div>
 
+          <div className="refine">
+            <label>
+              <input
+                type="checkbox"
+                checked={trained}
+                onChange={(e) => setTrained(e.target.checked)}
+              />{' '}
+              House-trained
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={vaccinated}
+                onChange={(e) => setVaccinated(e.target.checked)}
+              />{' '}
+              Vaccinated
+            </label>
+            <select
+              aria-label="Sort pets"
+              value={order}
+              onChange={(e) => setOrder(e.target.value)}
+            >
+              <option value="latest">Recently added</option>
+              <option value="young">Youngest first</option>
+              <option value="old">Oldest first</option>
+            </select>
+            <button onClick={reset}>Reset all</button>
+            <strong aria-live="polite">
+              {filteredPets.length}{' '}
+              {filteredPets.length === 1 ? 'match' : 'matches'}
+            </strong>
+          </div>
           {filterOpen && (
-            <motion.div 
+            <motion.div
               className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-gray-200"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
@@ -142,14 +222,22 @@ const PetsPage = () => {
               transition={{ duration: 0.3 }}
             >
               <div>
-                <label htmlFor="species" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="species"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Species
                 </label>
-                <select 
-                  id="species" 
+                <select
+                  id="species"
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500"
                   value={activeFilters.species}
-                  onChange={(e) => setActiveFilters({...activeFilters, species: e.target.value})}
+                  onChange={(e) =>
+                    setActiveFilters({
+                      ...activeFilters,
+                      species: e.target.value,
+                    })
+                  }
                 >
                   <option value="">All Species</option>
                   <option value="dog">Dogs</option>
@@ -159,14 +247,19 @@ const PetsPage = () => {
                 </select>
               </div>
               <div>
-                <label htmlFor="age" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="age"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Age
                 </label>
-                <select 
-                  id="age" 
+                <select
+                  id="age"
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500"
                   value={activeFilters.age}
-                  onChange={(e) => setActiveFilters({...activeFilters, age: e.target.value})}
+                  onChange={(e) =>
+                    setActiveFilters({ ...activeFilters, age: e.target.value })
+                  }
                 >
                   <option value="">Any Age</option>
                   <option value="baby">Baby (0-1 years)</option>
@@ -176,14 +269,19 @@ const PetsPage = () => {
                 </select>
               </div>
               <div>
-                <label htmlFor="size" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="size"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Size
                 </label>
-                <select 
-                  id="size" 
+                <select
+                  id="size"
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500"
                   value={activeFilters.size}
-                  onChange={(e) => setActiveFilters({...activeFilters, size: e.target.value})}
+                  onChange={(e) =>
+                    setActiveFilters({ ...activeFilters, size: e.target.value })
+                  }
                 >
                   <option value="">Any Size</option>
                   <option value="small">Small</option>
@@ -192,14 +290,22 @@ const PetsPage = () => {
                 </select>
               </div>
               <div>
-                <label htmlFor="gender" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="gender"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   Gender
                 </label>
-                <select 
-                  id="gender" 
+                <select
+                  id="gender"
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500"
                   value={activeFilters.gender}
-                  onChange={(e) => setActiveFilters({...activeFilters, gender: e.target.value})}
+                  onChange={(e) =>
+                    setActiveFilters({
+                      ...activeFilters,
+                      gender: e.target.value,
+                    })
+                  }
                 >
                   <option value="">Any Gender</option>
                   <option value="male">Male</option>
@@ -228,9 +334,15 @@ const PetsPage = () => {
                 />
                 <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/60 to-transparent p-4">
                   <div className="flex justify-between items-center">
-                    <h3 className="text-white font-semibold truncate">{pet.name}</h3>
+                    <h3 className="text-white font-semibold truncate">
+                      {pet.name}
+                    </h3>
                     <span className="text-white text-sm bg-primary-600 px-2 py-1 rounded">
-                      {pet.species === 'dog' ? 'Dog' : pet.species === 'cat' ? 'Cat' : pet.species}
+                      {pet.species === 'dog'
+                        ? 'Dog'
+                        : pet.species === 'cat'
+                          ? 'Cat'
+                          : pet.species}
                     </span>
                   </div>
                 </div>
@@ -240,11 +352,14 @@ const PetsPage = () => {
                   <div>
                     <p className="text-gray-800 font-medium">{pet.breed}</p>
                     <p className="text-gray-500 text-sm">
-                      {pet.age} years old • {pet.gender === 'male' ? 'Male' : 'Female'}
+                      {pet.age} years old •{' '}
+                      {pet.gender === 'male' ? 'Male' : 'Female'}
                     </p>
                   </div>
                   <div className="bg-gray-100 rounded-lg px-2 py-1">
-                    <span className="text-sm font-medium text-gray-800">{pet.size}</span>
+                    <span className="text-sm font-medium text-gray-800">
+                      {pet.size}
+                    </span>
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2 mb-4">
@@ -285,8 +400,12 @@ const PetsPage = () => {
 
         {filteredPets.length === 0 && (
           <div className="text-center py-12">
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">No pets found</h3>
-            <p className="text-gray-600">Try adjusting your filters or search criteria</p>
+            <h3 className="text-xl font-semibold text-gray-900 mb-2">
+              No pets found
+            </h3>
+            <p className="text-gray-600">
+              Try adjusting your filters or search criteria
+            </p>
           </div>
         )}
       </div>

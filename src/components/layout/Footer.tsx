@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { PawPrint, Facebook, LinkedIn, Instagram, Youtube as YouTube, Mail, Phone, MapPin } from 'lucide-react';
+import { PawPrint, Facebook, Linkedin as LinkedIn, Instagram, Youtube as YouTube, Mail, Phone, MapPin } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
